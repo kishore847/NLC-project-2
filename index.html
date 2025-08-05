@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPS 1 EXPN- PLANTE TYPE BATTERY DAILY READINGS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .section {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Landing Page Styles */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            gap: 3rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .login-btn {
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ff6b6b;
+        }
+
+        .login-btn:hover {
+            background: #ee5a24;
+        }
+
+        /* Login Section Styles */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #ccc;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: red;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: blue;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: white;
+            color: black;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: red;
+            color: white;
+        }
+
+        .back-btn {
+            width: 100%;
+            background: transparent;
+            color: #667eea;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Report Section Styles */
+        .report-container {
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background: #003366;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-tabs {
+            background: #4a4a4a;
+            display: flex;
+        }
+
+        .nav-tab {
+            background: #666;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-right: 1px solid #333;
+            font-size: 14px;
+        }
+
+        .nav-tab:hover {
+            background: #777;
+        }
+
+        .main-container {
+            padding: 20px;
+            border: 2px solid #999;
+        }
+
+        .calendar-section {
+            width: 400px;
+        }
+
+        .calendar-widget {
+            background: white;
+            border: 2px inset #ccc;
+            padding: 10px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            background: #e0e0e0;
+            border: 1px solid #999;
+        }
+
+        .calendar-nav {
+            background: #f0f0f0;
+            border: 1px outset #ccc;
+            padding: 2px 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .calendar-title {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calendar-grid {
+            border-collapse: collapse;
+            width: 370px;
+            margin-top: 5px;
+        }
+
+        .calendar-grid th, .calendar-grid td {
+            border: 1px solid #999;
+            padding: 4px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .calendar-grid th {
+            background: #e0e0e0;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .calendar-grid td {
+            background: white;
+            cursor: pointer;
+            width: 14.28%;
+        }
+
+        .calendar-grid td:hover {
+            background: #e8f4ff;
+        }
+
+        .calendar-grid td.selected {
+            background: #0066cc;
+            color: white;
+        }
+
+        .calendar-grid td.other-month {
+            color: #999;
+        }
+
+        .date-selector {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .date-selector input {
+            margin: 0 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .date-selector button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .date-selector button:hover {
+            background: #004499;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 4px;
+            border: 1px solid #aaa;
+            font-size: 14px;
+            text-align: center;
+            color: blue;
+            font-weight: bold;
+        }
+
+        .title-row {
+            background-color: #e0eaff;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            color: darkblue;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .final {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .final button {
+            background-color: white;
+            color: black;
+            font-size: 16px;
+            width: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .final button:hover {
+            background-color: red;
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #27ae60;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .date-selector {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page Section -->
+    <div id="landingPage" class="section active">
+        <div class="hero-container">
+            <div class="hero-image">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZjBmOWZmIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjM2I4MmY2IiBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIyNjAiIHk9IjEyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjYwIiByeD0iNSIgZmlsbD0iIzI1NjNlYiIvPgo8cGF0aCBkPSJNMTcwIDEzMGgxMG0tMTAgMTBoMTBtLTEwIDEwaDEwbS0xMCAxMGgxMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHN2ZyB4PSIxNzUiIHk9IjE0NSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiPgo8cGF0aCBkPSJNMTMgMTBWM0w0IDEyaDdsLTcgOXYtN2g3eiIgZmlsbD0iI2ZlZjNjNyIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4KPHR4dCB4PSIyMDAiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM3NDE1MSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCI+QmF0dGVyeSBNb25pdG9yaW5nIFN5c3RlbTwvdHh0Pgo8L3N2Zz4=" alt="Battery Monitoring System">
+            </div>
+            <div class="hero-content">
+                <h1>Battery Report Dashboard</h1>
+                <p>Monitor and track battery performance with real-time data collection</p>
+                <button class="login-btn" onclick="showLogin()">Login to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="section">
+        <div class="login-container">
+            <div class="login-form">
+                <h2>Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="usn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="psn" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+                <button class="back-btn" onclick="showLanding()">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Section -->
+    <div id="reportSection" class="section">
+        <div class="report-container">
+            <div class="header">TPS 1 EXPN- PLANTE TYPE BATTERY DAILY READINGS</div>
+            <div class="nav-tabs">
+                <button class="nav-tab" onclick="showReport()">Report</button>
+                <button class="nav-tab" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="main-container">
+                <!-- Calendar Section -->
+                <div class="calendar-section">
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" onclick="changeMonth(-1)">◀</button>
+                            <div class="calendar-title" id="monthYear">July 2025</div>
+                            <button class="calendar-nav" onclick="changeMonth(1)">▶</button>
+                        </div>
+                        <table class="calendar-grid">
+                            <thead>
+                                <tr>
+                                    <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendarBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="date-selector">
+                    <strong>Selected date:</strong>
+                    <input type="date" id="selectedDate" value="2025-07-05" onchange="updateSelectedDate()">
+                    <button onclick="viewReports()">View Reports</button>
+                </div>
+
+                <!-- Single Table for Data Entry and Viewing -->
+                <table>
+                    <tr>
+                        <td colspan="11" class="title-row" id="tableTitle">
+                            TPS 1 Expn – PLANTE TYPE BATTERY DAILY READINGS – DT: <span id="displayDate">05-07-2025</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <form onsubmit="saveReading(event)">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>LOCATION</th>
+                                <th>BATTERY TYPE</th>
+                                <th>QTY</th>
+                                <th>CAPACITY (AH)</th>
+                                <th colspan="2">VOLTAGE</th>
+                                <th colspan="2">TRICKLE CHARGING CURRENT</th>
+                                <th>ACTUAL CURRENT</th>
+                                <th>FLOAT VOLTAGE</th>
+                            </tr>
+                            <tr>
+                                <th colspan="5"></th>
+                                <th>POS TO E</th>
+                                <th>NEG TO E</th>
+                                <th>Min</th>
+                                <th>Max</th>
+                                <th>(mA)</th>
+                                <th>(V)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            <tr>
+                                <td>1</td><td>UNIT-1 DC</td><td>YHP27</td>
+                                <td><input type="number" name="qty1" step="0.01"></td>
+                                <td>1395</td>
+                                <td><input type="number" name="voltagePos1" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg1" step="0.01"></td>
+                                <td>780</td><td>1560</td>
+                                <td><input type="number" name="actualCurrent1" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage1" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>2</td><td>UNIT-2 DC</td><td>YHP27</td>
+                                <td><input type="number" name="qty2" step="0.01"></td>
+                                <td>1395</td>
+                                <td><input type="number" name="voltagePos2" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg2" step="0.01"></td>
+                                <td>780</td><td>1560</td>
+                                <td><input type="number" name="actualCurrent2" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage2" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>3</td><td>STATION DC</td><td>YHP27</td>
+                                <td><input type="number" name="qty3" step="0.01"></td>
+                                <td>1395</td>
+                                <td><input type="number" name="voltagePos3" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg3" step="0.01"></td>
+                                <td>780</td><td>1560</td>
+                                <td><input type="number" name="actualCurrent3" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage3" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>4</td><td>SYD BANK-1</td><td>YKP17</td>
+                                <td><input type="number" name="qty4" step="0.01"></td>
+                                <td>200</td>
+                                <td><input type="number" name="voltagePos4" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg4" step="0.01"></td>
+                                <td>160</td><td>480</td>
+                                <td><input type="number" name="actualCurrent4" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage4" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>5</td><td>SYD BANK-2</td><td>YKP17</td>
+                                <td><input type="number" name="qty5" step="0.01"></td>
+                                <td>200</td>
+                                <td><input type="number" name="voltagePos5" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg5" step="0.01"></td>
+                                <td>160</td><td>480</td>
+                                <td><input type="number" name="actualCurrent5" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage5" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>6</td><td>DG SET -1</td><td>YKP13</td>
+                                <td><input type="number" name="qty6" step="0.01"></td>
+                                <td>645</td>
+                                <td><input type="number" name="voltagePos6" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg6" step="0.01"></td>
+                                <td>360</td><td>720</td>
+                                <td><input type="number" name="actualCurrent6" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage6" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td>7</td><td>DG SET -2</td><td>YKP13</td>
+                                <td><input type="number" name="qty7" step="0.01"></td>
+                                <td>645</td>
+                                <td><input type="number" name="voltagePos7" step="0.01"></td>
+                                <td><input type="number" name="voltageNeg7" step="0.01"></td>
+                                <td>360</td><td>720</td>
+                                <td><input type="number" name="actualCurrent7" step="0.01"></td>
+                                <td><input type="number" name="floatVoltage7" step="0.01"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="footer">REPORTED BY: <span style="color: red;" id="reportedBy">RAJAN</span></div>
+                    
+                    <div class="final">
+                        <button type="submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let batteryReadings = [];
+        let currentDate = new Date();
+        let selectedDate = new Date();
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDatabase();
+            generateCalendar();
+            updateSelectedDate();
+        });
+
+        // Database functions
+        function loadDatabase() {
+            const savedData = localStorage.getItem('batteryDatabase');
+            if (savedData) {
+                batteryReadings = JSON.parse(savedData);
+            }
+        }
+
+        function saveToDatabase() {
+            localStorage.setItem('batteryDatabase', JSON.stringify(batteryReadings));
+            const jsonData = {
+                lastUpdated: new Date().toISOString(),
+                readings: batteryReadings
+            };
+            console.log('Database updated:', jsonData);
+        }
+
+        // Navigation functions
+        function showLogin() {
+            document.getElementById('landingPage').classList.remove('active');
+            document.getElementById('loginSection').classList.add('active');
+        }
+
+        function showLanding() {
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('landingPage').classList.add('active');
+        }
+
+        function showReport() {
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('reportSection').classList.add('active');
+            generateCalendar();
+            updateSelectedDate();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('reportSection').classList.remove('active');
+            document.getElementById('landingPage').classList.add('active');
+            showNotification('Logged out successfully', 'success');
+        }
+
+        // Login handling
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const validUsers = {
+                'kishore': '111',
+                'deepi': '222',
+                'kani': '333',
+                'vennila': '444',
+                'sowba': '555',
+                'rajan': '666'
+            };
+
+            if (!username) {
+                showNotification('Please enter a username', 'error');
+                document.getElementById('username').focus();
+                return;
+            }
+            
+            if (!password) {
+                showNotification('Please enter a password', 'error');
+                document.getElementById('password').focus();
+                return;
+            }
+
+            if (validUsers[username.toLowerCase()] === password) {
+                currentUser = username.toUpperCase();
+                document.getElementById('reportedBy').textContent = currentUser;
+                showReport();
+                showNotification('Login Success!', 'success');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            } else {
+                showNotification('Username or password incorrect', 'error');
+            }
+        }
+
+        // Calendar functions
+        function generateCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                              "July", "August", "September", "October", "November", "December"];
+            document.getElementById('monthYear').textContent = `${monthNames[month]} ${year}`;
+            
+            const calendarBody = document.getElementById('calendarBody');
+            calendarBody.innerHTML = '';
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+
+            let startingDay = firstDay.getDay();
+            if (startingDay === 0) startingDay = 7;
+            startingDay -= 1;
+
+            const prevMonth = new Date(year, month - 1, 0);
+            const prevMonthDays = prevMonth.getDate();
+
+            let date = 1;
+            let nextMonthDate = 1;
+
+            for (let week = 0; week < 6; week++) {
+                const row = document.createElement('tr');
+
+                for (let day = 0; day < 7; day++) {
+                    const cell = document.createElement('td');
+                    const cellDate = week * 7 + day;
+
+                    if (cellDate < startingDay) {
+                        const prevDate = prevMonthDays - startingDay + cellDate + 1;
+                        cell.textContent = prevDate;
+                        cell.classList.add('other-month');
+                    } else if (date <= daysInMonth) {
+                        cell.textContent = date;
+
+                        if (year === selectedDate.getFullYear() &&
+                            month === selectedDate.getMonth() &&
+                            date === selectedDate.getDate()) {
+                            cell.classList.add('selected');
+                        }
+
+                        const currentDateValue = date;
+                        cell.onclick = function() {
+                            selectedDate = new Date(year, month, currentDateValue);
+                            generateCalendar();
+                            updateDateInputs();
+                        };
+
+                        date++;
+                    } else {
+                        cell.textContent = nextMonthDate++;
+                        cell.classList.add('other-month');
+                    }
+
+                    row.appendChild(cell);
+                }
+
+                calendarBody.appendChild(row);
+                if (date > daysInMonth && week >= 4) break;
+            }
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            generateCalendar();
+        }
+
+        function updateSelectedDate() {
+            const dateInput = document.getElementById('selectedDate');
+            const selectedDateValue = dateInput.value;
+            
+            if (selectedDateValue) {
+                selectedDate = new Date(selectedDateValue);
+                const formattedDate = selectedDate.toLocaleDateString('en-GB');
+                document.getElementById('displayDate').textContent = formattedDate;
+                generateCalendar();
+            }
+        }
+
+        function updateDateInputs() {
+            const year = selectedDate.getFullYear();
+            const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+            const day = String(selectedDate.getDate()).padStart(2, '0');
+            
+            document.getElementById('selectedDate').value = `${year}-${month}-${day}`;
+            const formattedDate = selectedDate.toLocaleDateString('en-GB');
+            document.getElementById('displayDate').textContent = formattedDate;
+        }
+
+        // Save reading function
+        function saveReading(event) {
+            event.preventDefault();
+            
+            const selectedDateValue = document.getElementById('selectedDate').value;
+            if (!selectedDateValue) {
+                showNotification('Please select a date', 'error');
+                return;
+            }
+
+            const locations = ['UNIT-1 DC', 'UNIT-2 DC', 'STATION DC', 'SYD BANK-1', 'SYD BANK-2', 'DG SET -1', 'DG SET -2'];
+            const batteryTypes = ['YHP27', 'YHP27', 'YHP27', 'YKP17', 'YKP17', 'YKP13', 'YKP13'];
+            const capacities = [1395, 1395, 1395, 200, 200, 645, 645];
+            const trickleMinValues = [780, 780, 780, 160, 160, 360, 360];
+            const trickleMaxValues = [1560, 1560, 1560, 480, 480, 720, 720];
+
+            const readings = [];
+            for (let i = 1; i <= 7; i++) {
+                const reading = {
+                    id: Date.now() + i,
+                    date: selectedDateValue,
+                    location: locations[i-1],
+                    batteryType: batteryTypes[i-1],
+                    qty: parseFloat(document.getElementsByName(`qty${i}`)[0].value) || 0,
+                    capacity: capacities[i-1],
+                    voltagePos: parseFloat(document.getElementsByName(`voltagePos${i}`)[0].value) || 0,
+                    voltageNeg: parseFloat(document.getElementsByName(`voltageNeg${i}`)[0].value) || 0,
+                    trickleMin: trickleMinValues[i-1],
+                    trickleMax: trickleMaxValues[i-1],
+                    actualCurrent: parseFloat(document.getElementsByName(`actualCurrent${i}`)[0].value) || 0,
+                    floatVoltage: parseFloat(document.getElementsByName(`floatVoltage${i}`)[0].value) || 0,
+                    timestamp: new Date().toISOString(),
+                    user: currentUser
+                };
+                readings.push(reading);
+            }
+
+            // Remove existing readings for this date
+            batteryReadings = batteryReadings.filter(reading => reading.date !== selectedDateValue);
+            
+            // Add new readings
+            batteryReadings.push(...readings);
+            saveToDatabase();
+
+            // Clear form inputs
+            const form = event.target;
+            const inputs = form.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => input.value = '');
+
+            showNotification('Report submitted successfully!', 'success');
+        }
+
+        // View reports function
+        function viewReports() {
+            const selectedDateValue = document.getElementById('selectedDate').value;
+            if (!selectedDateValue) {
+                showNotification('Please select a date', 'error');
+                return;
+            }
+
+            // Filter readings for selected date
+            const dateReadings = batteryReadings.filter(reading => reading.date === selectedDateValue);
+            
+            if (dateReadings.length === 0) {
+                showNotification('No data found for selected date', 'error');
+                return;
+            }
+
+            // Populate the table with data
+            for (let i = 1; i <= 7; i++) {
+                const reading = dateReadings[i-1];
+                if (reading) {
+                    document.getElementsByName(`qty${i}`)[0].value = reading.qty;
+                    document.getElementsByName(`voltagePos${i}`)[0].value = reading.voltagePos;
+                    document.getElementsByName(`voltageNeg${i}`)[0].value = reading.voltageNeg;
+                    document.getElementsByName(`actualCurrent${i}`)[0].value = reading.actualCurrent;
+                    document.getElementsByName(`floatVoltage${i}`)[0].value = reading.floatVoltage;
+                }
+            }
+
+            showNotification('Data loaded for selected date', 'success');
+        }
+
+        // Notification function
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize calendar and date on page load
+        window.addEventListener('load', function() {
+            generateCalendar();
+            updateSelectedDate();
+        });
+    </script>
+</body>
+</html>

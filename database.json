@@ -1,0 +1,38 @@
+
+{
+  "lastUpdated": "2025-01-11T00:00:00.000Z",
+  "readings": [
+    {
+      "id": 1641859200000,
+      "date": "2025-07-05",
+      "location": "UNIT-1 DC",
+      "batteryType": "YHP27",
+      "qty": 1200,
+      "capacity": 1395,
+      "voltagePos": 12.5,
+      "voltageNeg": 12.3,
+      "trickleMin": 780,
+      "trickleMax": 1560,
+      "actualCurrent": 850,
+      "floatVoltage": 13.8,
+      "timestamp": "2025-07-05T08:30:00.000Z",
+      "user": "RAJAN"
+    },
+    {
+      "id": 1641859260000,
+      "date": "2025-07-05",
+      "location": "UNIT-2 DC",
+      "batteryType": "YHP27",
+      "qty": 1200,
+      "capacity": 1395,
+      "voltagePos": 12.4,
+      "voltageNeg": 12.2,
+      "trickleMin": 780,
+      "trickleMax": 1560,
+      "actualCurrent": 820,
+      "floatVoltage": 13.7,
+      "timestamp": "2025-07-05T08:31:00.000Z",
+      "user": "RAJAN"
+    }
+  ]
+}
